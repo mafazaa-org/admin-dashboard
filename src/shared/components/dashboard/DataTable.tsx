@@ -12,12 +12,14 @@ interface DataTableProps<T> {
   data: T[];
   columns: Column<T>[];
   className?: string;
+  onRowClick?: (item: T) => void;
 }
 
 export function DataTable<T extends object>({
   data,
   columns,
   className,
+  onRowClick,
 }: DataTableProps<T>) {
   return (
     <div className={cn("overflow-hidden rounded-lg border border-border/50", className)}>
@@ -41,7 +43,11 @@ export function DataTable<T extends object>({
           {data.map((item, index) => (
             <tr
               key={index}
-              className="transition-colors hover:bg-muted/20"
+              className={cn(
+                "transition-colors hover:bg-muted/20",
+                onRowClick && "cursor-pointer"
+              )}
+              onClick={() => onRowClick?.(item)}
             >
               {columns.map((column) => (
                 <td

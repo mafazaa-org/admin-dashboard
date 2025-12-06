@@ -20,19 +20,21 @@ export function StatusBadge({ status, label, className }: StatusBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium",
         statusStyles[status],
         className
       )}
     >
-      <span className={cn(
-        "h-1.5 w-1.5 rounded-full",
-        status === "success" && "bg-success",
-        status === "warning" && "bg-warning",
-        status === "error" && "bg-destructive",
-        status === "info" && "bg-primary",
-        status === "default" && "bg-muted-foreground"
-      )} />
+      <span
+        className={cn(
+          "mr-1.5 h-1.5 w-1.5 rounded-full",
+          status === "success" && "bg-success",
+          status === "warning" && "bg-warning",
+          status === "error" && "bg-destructive",
+          status === "info" && "bg-primary",
+          status === "default" && "bg-muted-foreground"
+        )}
+      />
       {label}
     </span>
   );
