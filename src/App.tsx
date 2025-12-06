@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/shared/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, useRoutes } from "react-router-dom";
 import { routes } from "@/shared/routes/routes";
+import { DialogProvider } from "@/shared/components/DialogHost";
 
 const queryClient = new QueryClient();
 
@@ -15,11 +16,13 @@ const AppRoutes = () => {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      <DialogProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </DialogProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

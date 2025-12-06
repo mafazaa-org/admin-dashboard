@@ -1,63 +1,58 @@
-import { cn } from "@/shared/utils/utils";
 import { ReactNode } from "react";
+import { cn } from "@/shared/utils/utils";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
+import { TableColumn } from "@/shared/types/table.types";
 
-interface Column<T> {
-  key: keyof T | string;
-  header: string;
-  render?: (item: T) => ReactNode;
-  className?: string;
-}
-
-interface DataTableProps<T> {
+interface DataTableProps<T extends { id: string }> {
   data: T[];
-  columns: Column<T>[];
+  columns: TableColumn<T>[];
   className?: string;
-  onRowClick?: (item: T) => void;
+  emptyState?: ReactNode;
 }
 
-export function DataTable<T extends object>({
+export function DataTable<T extends { id: string }>({
   data,
   columns,
   className,
-  onRowClick,
+  emptyState,
 }: DataTableProps<T>) {
+  if (data.length === 0 && emptyState) {
+    return (
+      <div className={cn("rounded-lg border border-border/50 bg-card p-8", className)}>
+        {emptyState}
+      </div>
+    );
+  }
+
   return (
-    <div className={cn("overflow-hidden rounded-lg border border-border/50", className)}>
-      <table className="w-full">
-        <thead>
-          <tr className="border-b border-border/50 bg-muted/30">
+    <div className={cn("rounded-lg border border-border/50 bg-card overflow-hidden", className)}>
+      <div className="overflow-x-auto">
+        <Table>
+          <TableHeader>
             {columns.map((column) => (
-              <th
-                key={String(column.key)}
-                className={cn(
-                  "px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground",
-                  column.className
-                )}
-              >
+              <TableHead key={column.key} className="text-right">
                 {column.header}
-              </th>
+              </TableHead>
             ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border/30">
-          {data.map((item, index) => (
-            <tr
-              key={index}
-              className={cn("transition-colors hover:bg-muted/20", onRowClick && "cursor-pointer")}
-              onClick={() => onRowClick?.(item)}
-            >
-              {columns.map((column) => (
-                <td
-                  key={String(column.key)}
-                  className={cn("px-4 py-3 text-sm text-foreground", column.className)}
-                >
-                  {column.render ? column.render(item) : String(item[column.key as keyof T] ?? "")}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+          </TableHeader>
+          <TableBody>
+            {data.map((item) => (
+              <TableRow
+                key={item.id}
+                className="border-b border-border/30 transition-colors hover:bg-muted/20"
+              >
+                {columns.map((column) => (
+                  <TableCell key={column.key}>
+                    {column.render
+                      ? column.render(item)
+                      : String((item as Record<string, unknown>)[column.key] ?? "")}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   );
 }

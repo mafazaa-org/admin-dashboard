@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { DomainEntry } from "@/shared/components/DomainTable";
-import { DomainData } from "@/shared/components/DomainDialog";
+import { DomainEntry } from "@/shared/types/domain.types";
+import { DomainData } from "@/shared/types/domain.types";
+import { useDialog } from "@/shared/components/DialogHost";
 
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
@@ -83,4 +84,3 @@ export function useWhitelist() {
     deleteDomain,
   };
 }
-

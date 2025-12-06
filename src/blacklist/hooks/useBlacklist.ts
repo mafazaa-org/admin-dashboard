@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { DomainEntry } from "@/shared/components/DomainTable";
-import { DomainData } from "@/shared/components/DomainDialog";
+import { DomainEntry } from "@/shared/types/domain.types";
+import { DomainData } from "@/shared/types/domain.types";
+import { useDialog } from "@/shared/components/DialogHost";
 
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
@@ -49,6 +50,7 @@ const initialData: DomainEntry[] = [
 
 export function useBlacklist() {
   const [domains, setDomains] = useState<DomainEntry[]>(initialData);
+  const { openDialog, closeDialog } = useDialog();
 
   const addDomain = (data: DomainData) => {
     const newEntry: DomainEntry = {
@@ -76,11 +78,47 @@ export function useBlacklist() {
     setDomains((prev) => prev.filter((d) => d.id !== id));
   };
 
+  const handleAdd = () => {
+    openDialog("add-domain-blacklist", {
+      onSubmit: (data: DomainData) => {
+        addDomain(data);
+      },
+    });
+  };
+
+  const handleEdit = (entry: DomainEntry) => {
+    openDialog("edit-domain-blacklist", {
+      initialData: {
+        id: entry.id,
+        domain: entry.domain,
+        reason: entry.reason,
+        category: entry.category,
+      },
+      onSubmit: (data: DomainData) => {
+        editDomain(data);
+      },
+    });
+  };
+
+  const handleDelete = (entry: DomainEntry) => {
+    openDialog("delete-domain", {
+      title: "حذف النطاق",
+      description: "هل أنت متأكد من إزالة",
+      itemName: entry.domain,
+      onConfirm: () => {
+        deleteDomain(entry.id);
+        closeDialog("delete-domain");
+      },
+    });
+  };
+
   return {
     domains,
     addDomain,
     editDomain,
     deleteDomain,
+    handleAdd,
+    handleEdit,
+    handleDelete,
   };
 }
-

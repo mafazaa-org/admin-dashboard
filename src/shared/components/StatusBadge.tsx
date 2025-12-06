@@ -27,7 +27,7 @@ export function StatusBadge({ status, label, className }: StatusBadgeProps) {
     >
       <span
         className={cn(
-          "mr-1.5 h-1.5 w-1.5 rounded-full",
+          "ml-1.5 h-1.5 w-1.5 rounded-full",
           status === "success" && "bg-success",
           status === "warning" && "bg-warning",
           status === "error" && "bg-destructive",

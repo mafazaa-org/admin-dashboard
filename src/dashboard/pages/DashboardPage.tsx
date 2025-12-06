@@ -1,33 +1,26 @@
-import {
-  DashboardHeader,
-  DashboardSidebar,
-  StatsCard,
-  DataCard,
-  StatusBadge,
-  DataTable,
-  ActionButton,
-  ActivityItem,
-} from "@/shared/components";
-import {
-  Activity,
-  Users,
-  ShieldBan,
-  ShieldCheck,
-  AlertTriangle,
-} from "lucide-react";
+import { ActionButton } from "@/shared/components/ActionButton";
+import { ActivityItem } from "@/shared/components/ActivityItem";
+import { DashboardHeader } from "@/shared/components/DashboardHeader";
+import { DashboardSidebar } from "@/shared/components/DashboardSidebar";
+import { DataCard } from "@/shared/components/DataCard";
+import { DataTable } from "@/shared/components/DataTable";
+import { StatsCard } from "@/shared/components/StatsCard";
+import { StatusBadge } from "@/shared/components/StatusBadge";
+import { Activity, Users, ShieldBan, ShieldCheck, AlertTriangle } from "lucide-react";
 
 interface TableItem {
+  id: string;
   domain: string;
   requests: number;
   status: "blocked" | "allowed" | "warning";
 }
 
 const tableData: TableItem[] = [
-  { domain: "malware-site.com", requests: 1234, status: "blocked" },
-  { domain: "trusted-cdn.net", requests: 892, status: "allowed" },
-  { domain: "suspicious.io", requests: 567, status: "warning" },
-  { domain: "safe-api.com", requests: 445, status: "allowed" },
-  { domain: "spam-domain.org", requests: 234, status: "blocked" },
+  { id: "1", domain: "malware-site.com", requests: 1234, status: "blocked" },
+  { id: "2", domain: "trusted-cdn.net", requests: 892, status: "allowed" },
+  { id: "3", domain: "suspicious.io", requests: 567, status: "warning" },
+  { id: "4", domain: "safe-api.com", requests: 445, status: "allowed" },
+  { id: "5", domain: "spam-domain.org", requests: 234, status: "blocked" },
 ];
 
 export default function DashboardPage() {
