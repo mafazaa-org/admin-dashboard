@@ -9,24 +9,30 @@ interface DataCardProps {
   className?: string;
 }
 
-export function DataCard({ title, subtitle, children, action, className }: DataCardProps) {
+export function DataCard({
+  title,
+  subtitle,
+  children,
+  action,
+  className,
+}: DataCardProps) {
   return (
     <div
       className={cn(
-        "glass rounded-xl overflow-hidden animate-fade-in",
+        "glass-card rounded-xl p-6 transition-all duration-300",
         className
       )}
     >
-      <div className="flex items-center justify-between border-b border-border/50 px-6 py-4">
+      <div className="mb-4 flex items-center justify-between">
         <div>
-          <h3 className="font-semibold text-foreground">{title}</h3>
+          <h3 className="text-lg font-semibold text-foreground">{title}</h3>
           {subtitle && (
             <p className="text-sm text-muted-foreground">{subtitle}</p>
           )}
         </div>
-        {action}
+        {action && <div>{action}</div>}
       </div>
-      <div className="p-6">{children}</div>
+      {children}
     </div>
   );
 }

@@ -3,7 +3,8 @@ import { cn } from "@/lib/utils";
 interface ProgressBarProps {
   value: number;
   max?: number;
-  showLabel?: boolean;
+  label?: string;
+  showValue?: boolean;
   size?: "sm" | "md" | "lg";
   variant?: "default" | "gradient";
   className?: string;
@@ -12,7 +13,8 @@ interface ProgressBarProps {
 export function ProgressBar({
   value,
   max = 100,
-  showLabel = false,
+  label,
+  showValue = true,
   size = "md",
   variant = "default",
   className,
@@ -27,18 +29,27 @@ export function ProgressBar({
 
   return (
     <div className={cn("w-full", className)}>
-      {showLabel && (
+      {(label || showValue) && (
         <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="text-muted-foreground">Progress</span>
-          <span className="font-medium text-foreground">{Math.round(percentage)}%</span>
+          {label && (
+            <span className="font-medium text-foreground">{label}</span>
+          )}
+          {showValue && (
+            <span className="text-muted-foreground">{Math.round(percentage)}%</span>
+          )}
         </div>
       )}
-      <div className={cn("w-full overflow-hidden rounded-full bg-muted", sizeStyles[size])}>
+      <div
+        className={cn(
+          "overflow-hidden rounded-full bg-muted/50",
+          sizeStyles[size]
+        )}
+      >
         <div
           className={cn(
             "h-full rounded-full transition-all duration-500 ease-out",
             variant === "gradient"
-              ? "bg-gradient-to-r from-primary to-accent"
+              ? "bg-gradient-primary"
               : "bg-primary"
           )}
           style={{ width: `${percentage}%` }}

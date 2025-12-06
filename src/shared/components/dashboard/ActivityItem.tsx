@@ -1,12 +1,12 @@
-import { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LucideIcon } from "lucide-react";
 
 interface ActivityItemProps {
   icon: LucideIcon;
   title: string;
   description: string;
   time: string;
-  iconColor?: "primary" | "success" | "warning" | "destructive";
+  variant?: "default" | "success" | "warning" | "error";
   className?: string;
 }
 
@@ -15,19 +15,19 @@ export function ActivityItem({
   title,
   description,
   time,
-  iconColor = "primary",
+  variant = "default",
   className,
 }: ActivityItemProps) {
-  const iconColorStyles = {
-    primary: "bg-primary/10 text-primary",
-    success: "bg-success/10 text-success",
-    warning: "bg-warning/10 text-warning",
-    destructive: "bg-destructive/10 text-destructive",
+  const iconStyles = {
+    default: "bg-muted text-muted-foreground",
+    success: "bg-success/20 text-success",
+    warning: "bg-warning/20 text-warning",
+    error: "bg-destructive/20 text-destructive",
   };
 
   return (
-    <div className={cn("flex items-start gap-4", className)}>
-      <div className={cn("rounded-lg p-2", iconColorStyles[iconColor])}>
+    <div className={cn("flex items-start gap-3 py-3", className)}>
+      <div className={cn("rounded-lg p-2", iconStyles[variant])}>
         <Icon className="h-4 w-4" />
       </div>
       <div className="flex-1 space-y-1">
