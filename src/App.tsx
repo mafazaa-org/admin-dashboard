@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, useRoutes } from "react-router-dom";
 import { routes } from "@/shared/routes/routes";
 import { DialogProvider } from "@/shared/components/DialogHost";
+import { AuthProvider } from "@/shared/hooks/useAuth";
 
 const queryClient = new QueryClient();
 
@@ -20,7 +21,9 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <AppRoutes />
+          <AuthProvider>
+            <AppRoutes />
+          </AuthProvider>
         </BrowserRouter>
       </DialogProvider>
     </TooltipProvider>

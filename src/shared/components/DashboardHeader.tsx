@@ -1,6 +1,7 @@
-import { Bell, Search, Settings, User } from "lucide-react";
+import { Bell, LogOut, Search, Settings, User } from "lucide-react";
 import { cn } from "@/shared/utils/utils";
 import { version } from "@/shared/config/version";
+import { useAuth } from "@/shared/hooks/useAuth";
 
 interface DashboardHeaderProps {
   title: string;
@@ -13,6 +14,7 @@ export function DashboardHeader({
   subtitle,
   className,
 }: DashboardHeaderProps) {
+  const { user, logout } = useAuth();
 
   return (
     <header
@@ -52,10 +54,26 @@ export function DashboardHeader({
         </button>
 
         {/* User Avatar */}
-        <button className="flex items-center gap-2 rounded-lg p-1.5 transition-colors hover:bg-muted/50">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary">
-            <User className="h-4 w-4 text-white" />
+        <div className="flex items-center gap-2 rounded-lg px-2 py-1.5 bg-muted/30">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary text-xs font-semibold text-white">
+            <User className="h-4 w-4" />
           </div>
+          <div className="hidden text-right text-xs md:block">
+            <p className="font-medium text-foreground line-clamp-1">
+              {user?.name ?? "مستخدم غير معروف"}
+            </p>
+            <p className="text-[10px] text-muted-foreground">
+              {user?.isGuest ? "زائر" : user?.role ?? "–"}
+            </p>
+          </div>
+        </div>
+
+        <button
+          onClick={logout}
+          className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+        >
+          <LogOut className="h-3 w-3" />
+          <span className="hidden md:inline">تسجيل الخروج</span>
         </button>
 
         {/* Version */}

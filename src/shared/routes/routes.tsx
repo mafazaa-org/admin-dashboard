@@ -3,19 +3,46 @@ import DashboardPage from "@/dashboard/pages/DashboardPage";
 import BlacklistPage from "@/blacklist/pages/BlacklistPage";
 import WhitelistPage from "@/whitelist/pages/WhitelistPage";
 import NotFound from "@/shared/pages/NotFound";
+import LoginPage from "@/auth/pages/LoginPage";
+import UsersPage from "@/users/pages/UsersPage";
+import { ProtectedRoute } from "@/shared/components/ProtectedRoute";
 
 export const routes: RouteObject[] = [
   {
+    path: "/login",
+    element: <LoginPage />,
+  },
+  {
     path: "/",
-    element: <DashboardPage />,
+    element: (
+      <ProtectedRoute>
+        <DashboardPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/blacklist",
-    element: <BlacklistPage />,
+    element: (
+      <ProtectedRoute>
+        <BlacklistPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "/whitelist",
-    element: <WhitelistPage />,
+    element: (
+      <ProtectedRoute>
+        <WhitelistPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/users",
+    element: (
+      <ProtectedRoute>
+        <UsersPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: "*",

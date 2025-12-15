@@ -6,6 +6,7 @@ import {
   LucideIcon,
   ShieldBan,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -25,6 +26,7 @@ const navItems: NavItem[] = [
   { icon: LayoutDashboard, label: "لوحة التحكم", href: "/" },
   { icon: ShieldBan, label: "القائمة السوداء", href: "/blacklist" },
   { icon: ShieldCheck, label: "القائمة البيضاء", href: "/whitelist" },
+  { icon: Users, label: "المستخدمون", href: "/users" },
 ];
 
 export function DashboardSidebar({ className }: DashboardSidebarProps) {
