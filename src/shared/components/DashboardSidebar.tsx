@@ -82,13 +82,16 @@ export function DashboardSidebar({ className }: DashboardSidebarProps) {
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
                 isActive
                   ? "bg-primary/10 text-primary shadow-sm"
-                  : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                  : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
+                collapsed ? "w-full" : "w-56"
               )}
             >
               <item.icon className={cn("h-5 w-5 flex-shrink-0")} />
               {!collapsed && (
                 <>
-                  <span className="flex-1">{item.label}</span>
+                  <span className="flex-1 truncate" title={item.label}>
+                    {item.label}
+                  </span>
                   {item.badge && (
                     <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground">
                       {item.badge}
@@ -100,7 +103,6 @@ export function DashboardSidebar({ className }: DashboardSidebarProps) {
           );
         })}
       </nav>
-
       {/* Footer */}
       {!collapsed && (
         <div className="border-t border-border/50 p-4">
